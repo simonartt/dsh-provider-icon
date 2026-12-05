@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Provider icons",
+    "description": "Shows the model provider's icon in front of the model name in the composer. Each provider can fetch its icon automatically, use a letter tile with its own letter and color, or use an image you upload (PNG / SVG). Open the model menu and choose “Provider icons…” to configure; changes apply immediately.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,14 @@
+# dsh-provider-icon bundle patch
+#
+# 一个纯前端 bundle：往 composer 模型按钮的标签插槽（conversation.input.model.label）
+# 注册一个「提供商图标 + 模型名」的内联标签。
+#
+# 全部字段都可以在 $DSH_HOME/profiles/<profile>/cordis.patch.yml 里按 id 覆盖：
+#
+#   - id: dsh-provider-icon
+#     name: dsh-provider-icon
+#     config: {}
+#
+- insert:
+    - id: dsh-provider-icon
+      name: 'dsh-provider-icon'
