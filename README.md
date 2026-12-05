@@ -45,10 +45,18 @@ localStorage['dsh-provider-icon:rules:v1'] = JSON.stringify({
 
 ## 分发与上架
 
-DSH 的「插件 → 添加插件」认这几种来源：**包名（可带版本）/ Git 地址 / 压缩包 / 本地绝对路径**。
-所以「别的电脑怎么装」有三条路：
+DSH 的「插件 → 添加插件」认这几种来源：**包名（可带版本）/ Git 地址 / 压缩包或 .tgz 直链 / 本地绝对路径**。
+所以「别的电脑怎么装」有几条路，按网络条件挑一条：
 
-### 1. 直接给 tgz 或目录（最快，不依赖网络）
+### 0. Release 直链（网络连不上 github.com 的 git 时用这个）
+
+```
+https://github.com/simonartt/dsh-provider-icon/releases/download/v0.1.0/dsh-provider-icon-0.1.0.tgz
+```
+
+直链走的是下载域名，不走 `git ls-remote`，比 `github:` 方式稳。安装对话框里直接粘这个地址。
+
+### 1. 直接给 tgz 或目录（最快，完全不依赖网络）
 
 ```powershell
 cd I:\aiBIANC\DSH\seepseek-plus\dsh-provider-icon
@@ -62,7 +70,7 @@ pnpm pack --pack-destination ..\dist     # 产出 dist\dsh-provider-icon-0.1.0.t
 
 ```powershell
 cd I:\aiBIANC\DSH\seepseek-plus\dsh-provider-icon
-npm login                                  # 一次性
+npm login --registry=https://registry.npmjs.org
 npm publish --access public --registry=https://registry.npmjs.org
 ```
 
@@ -71,10 +79,11 @@ npm publish --access public --registry=https://registry.npmjs.org
 - 对方电脑：插件页 →「添加插件」→ 输入 `dsh-provider-icon`（或 `dsh-provider-icon@0.1.0`）。
 - 升级：改 `version` → `npm publish`；对方插件页会出现更新（更新走 registry）。
 
-### 3. 发到 GitHub（不想开 npm 账号）
+### 3. 发到 GitHub（对方网络能连 github.com 时）
 
-推到公开仓库后，对方「添加插件」输入 `github:用户名/仓库名`（可带 `#分支`）。
-DSH 会先 `git ls-remote` 探测，再让 pnpm 安装。
+推到公开仓库后，对方「添加插件」输入 `github:simonartt/dsh-provider-icon`。
+DSH 会先 `git ls-remote` 探测 —— 这台机器上到 github.com 的 git 通道会被 reset，
+所以本机用不了这条路，改用上面的 Release 直链或本地 tgz。
 
 ### 4. 「上架」到插件市场（Discover）
 
